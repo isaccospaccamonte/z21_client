@@ -55,7 +55,7 @@ int main(void)
     struct sockaddr_in addr;
     memset(&addr, 0, sizeof addr);
     addr.sin_family = AF_INET;
-    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    inet_pton(AF_INET, "127.0.0.1", &addr.sin_addr);  /* INADDR_LOOPBACK non è POSIX su macOS */
     CHECK(bind(fake, (struct sockaddr *)&addr, sizeof addr) == 0);
     socklen_t al = sizeof addr;
     getsockname(fake, (struct sockaddr *)&addr, &al);
