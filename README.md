@@ -7,13 +7,6 @@ TypeScript) o tramite lo strumento a riga di comando `z21_cli`.
 Riferimento: *Z21 LAN Protocol Specification* v1.13 en. Nei commenti del
 codice ogni comando indica il paragrafo della specifica (es. "4.2").
 
-L'architettura riprende le librerie
-[z21-client](https://github.com/nmeunier/z21-client) (TypeScript),
-[z21aio](https://github.com/botmonster/z21aio) (Python) e
-[Z21lib](https://github.com/Zdendaki/Z21lib) (.NET): un client unico con
-comandi raggruppati per area (sistema, guida, accessori) e un flusso di
-eventi per risposte e broadcast.
-
 ## Compilazione
 
 ```sh
