@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z21 · Regolatore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Z21</h1>
+    <div class="links">
+      <span class="pill" id="bridge-state" data-state="connecting">Ponte: connessione…</span>
+      <span class="pill" id="z21-state" data-state="unknown">Centralina: ?</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Alimentazione binario e stop globale -->
+    <section class="card" aria-labelledby="track-title">
+      <h2 id="track-title">Binario</h2>
+      <p class="track-status" id="track-status" data-state="unknown">Stato sconosciuto</p>
+      <div class="row">
+        <button id="power-on" class="btn">Corrente ON</button>
+        <button id="power-off" class="btn">Corrente OFF</button>
+      </div>
+      <button id="stop-all" class="btn btn-danger btn-wide">STOP d'emergenza (tutte)</button>
+      <dl class="metrics" id="metrics">
+        <div><dt>Corrente</dt><dd id="m-current">–</dd></div>
+        <div><dt>Tensione binario</dt><dd id="m-voltage">–</dd></div>
+        <div><dt>Temperatura</dt><dd id="m-temp">–</dd></div>
+      </dl>
+    </section>
+
+    <!-- Regolatore della locomotiva -->
+    <section class="card" aria-labelledby="loco-title">
+      <h2 id="loco-title">Locomotiva</h2>
+      <form class="row" id="loco-form">
+        <label for="loco-address">Indirizzo</label>
+        <input id="loco-address" type="number" min="1" max="9999" value="3" required>
+        <button class="btn" type="submit">Seleziona</button>
+      </form>
+      <p class="hint" id="loco-info">Nessuna locomotiva selezionata</p>
+
+      <div class="throttle">
+        <output id="speed-value" for="speed">0</output>
+        <input id="speed" type="range" min="0" max="126" step="1" value="0" aria-label="Velocità (0–126)">
+      </div>
+
+      <div class="row">
+        <button id="dir-rev" class="btn" aria-pressed="false">◀ Indietro</button>
+        <button id="dir-fwd" class="btn" aria-pressed="true">Avanti ▶</button>
+      </div>
+      <div class="row">
+        <button id="loco-stop" class="btn">Ferma</button>
+        <button id="loco-estop" class="btn btn-danger">Stop emergenza</button>
+      </div>
+
+      <h3>Funzioni</h3>
+      <div class="functions" id="functions"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

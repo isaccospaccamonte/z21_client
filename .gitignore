@@ -5,3 +5,7 @@ cmake-build-*/
 out/
 *.o
 *.obj
+
+# frontend web
+web/node_modules/
+web/dist/
