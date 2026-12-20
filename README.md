@@ -126,3 +126,10 @@ Non ancora interpretati (arrivano come `Z21_EVT_UNHANDLED` con i byte grezzi):
 lettura/scrittura CV, R-Bus, RailCom, LocoNet, CAN, zLink, fast clock.
 
 Licenza GPL-3.0.
+
+## Interfaccia web
+
+`bridge/` contiene `z21-bridge`, un server WebSocket che espone la libreria al
+browser, e `web/` il frontend TypeScript + HTML (corrente binario, stop,
+indirizzo loco, velocità, direzione, funzioni). Istruzioni e protocollo JSON
+in [bridge/README.md](bridge/README.md).
